@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sanskrit Video Library</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9ed;color:#39230f;font-family:system-ui,sans-serif}header{background:linear-gradient(125deg,#9a360d,#df7615,#f7ae35);color:white;padding:40px 20px;text-align:center}header h1{font-size:clamp(30px,6vw,58px);margin:8px 0}header p{margin:8px}main{max-width:1050px;margin:auto;padding:20px}input,select,button{font:inherit}input,select{width:100%;padding:12px;border:1px solid #d7bb91;border-radius:10px;background:white;color:#39230f}button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:#a9410d;color:white}nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}nav button{background:#f5e3c7;color:#663411}nav button.active{background:#a9410d;color:white}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}.card{background:white;border:1px solid #e7d5b7;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #6d3c1010}.thumb{height:145px;background:linear-gradient(135deg,#f5c878,#df771f);display:grid;place-items:center;font-size:45px}.body{padding:16px}.body h3{margin:0 0 8px}.tag{color:#975012;font-size:13px}.body a{display:inline-block;margin-top:12px;color:#a9410d;font-weight:bold}details{margin:30px 0;background:white;border:1px solid #e7d5b7;border-radius:14px;padding:16px}summary{cursor:pointer;font-weight:bold}form{display:grid;gap:10px;margin-top:15px}footer{text-align:center;padding:24px;color:#80552e}#empty{padding:20px;background:#f8ebd6;border-radius:12px}.remove{background:#eee;color:#593a22;margin-top:10px;font-size:13px}
+</style></head><body>
+<header><div style="font-size:44px">ॐ</div><h1>संस्कृत वीडियो संग्रह</h1><p>Sanskrit Video Library</p><p>Explore • Learn • Discover</p></header>
+<main><input id="search" placeholder="Search videos or categories…" aria-label="Search videos"><nav id="filters"></nav><h2>Video collection</h2><div id="cards" class="cards"></div><p id="empty">No videos added yet. Use “Add video” below to build your collection.</p>
+<details><summary>＋ Add a video</summary><form id="add"><input id="title" required placeholder="Video title"><input id="url" type="url" required placeholder="https://www.youtube.com/watch?v=..."><select id="category"></select><button>Add video</button></form><p>Videos added here are saved only in this browser. To publish a shared collection, add the links to the website file before hosting.</p></details>
+<details><summary>Export website with your videos</summary><p>Save a copy of this website containing the videos you added, ready for hosting.</p><button id="export">Export HTML</button></details></main>
+<footer>संस्कृतम् — Sanskrit Video Library</footer>
+<script>
+const categories=['All','श्लोक (Shlokas)','गीत (Songs)','मंत्र (Mantras)','व्याकरण (Grammar)','संभाषण (Speaking)','कथाएँ (Stories)'];
+const symbols=['📚','📖','🎵','🕉️','✍️','🗣️','📜'];
+const seed=[
+{title:"Sanskrit Alphabet – Lesson 1",url:"https://www.youtube.com/watch?v=oKLcYDw0YGM",category:"व्याकरण (Grammar)"},
+{title:"Speak Sanskrit – Beginner Speaking",url:"https://www.youtube.com/watch?v=hyxCGf8sM0o",category:"संभाषण (Speaking)"},
+{title:"Sanskrit Prosody – Lesson 18",url:"https://www.youtube.com/watch?v=EK6SmbhhoEE",category:"श्लोक (Shlokas)"},
+{"title": "Sanskrit Grammar: Class 6–10", "url": "https://www.youtube.com/watch?v=rMB2Q8cBt1w", "category": "व्याकरण (Grammar)"},
+{"title": "Introduction to Sanskrit Grammar", "url": "https://www.youtube.com/watch?v=gyfn0Zu4iPE", "category": "व्याकरण (Grammar)"},
+{"title": "Saraswati Shlokas: Pronunciation and Meaning", "url": "https://www.youtube.com/watch?v=PcC8OnuXXRg", "category": "श्लोक (Shlokas)"},
+{"title": "Panchatantra Story Series 1", "url": "https://www.youtube.com/watch?v=aTnJePu_clc", "category": "कथाएँ (Stories)"},
+{"title": "Sanskrit Alphabet and Pronunciation", "url": "https://www.youtube.com/watch?v=-wTDvmElnlM", "category": "व्याकरण (Grammar)"},
+{"title": "Introducing Yourself in Sanskrit", "url": "https://www.youtube.com/watch?v=vsY7C5WF9qA", "category": "संभाषण (Speaking)"},
+{"title": "Cambridge Introduction to Sanskrit", "url": "https://www.youtube.com/watch?v=mTuA-116xWo", "category": "व्याकरण (Grammar)"},
+{"title": "Basic Spoken Sanskrit", "url": "https://www.youtube.com/watch?v=wnHNokBn22g", "category": "संभाषण (Speaking)"},
+{"title": "Spoken Sanskrit: Basic Introductions", "url": "https://www.youtube.com/watch?v=9EiyBDWITcA", "category": "संभाषण (Speaking)"},
+{"title": "Krishna Shlokas: Chant and Meaning", "url": "https://www.youtube.com/watch?v=3BDoGHA1qLA", "category": "श्लोक (Shlokas)"},
+{"title": "Ganesha Shlokas: Meaning and Common Mistakes", "url": "https://www.youtube.com/watch?v=F2Do74KxQb0", "category": "श्लोक (Shlokas)"},
+{"title": "Soundarya Lahari: Introduction and Chanting", "url": "https://www.youtube.com/watch?v=A-nGekktUdw", "category": "मंत्र (Mantras)"},
+{"title": "Shiva Manasa Puja: Shloka 4", "url": "https://www.youtube.com/watch?v=KFCmQ-0bAH0", "category": "श्लोक (Shlokas)"}
+]; // Add shared video objects here: {title:"...",url:"https://...",category:"श्लोक (Shlokas)"}
+let videos;try{videos=JSON.parse(localStorage.getItem('sanskritVideosV3')||'null')||seed.slice()}catch(e){videos=seed.slice()}
+let selected='All';const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem('sanskritVideosV3',JSON.stringify(videos))}catch(e){}}
+function render(){const f=$('filters');f.replaceChildren();categories.forEach(c=>{let b=document.createElement('button');b.textContent=c;b.className=c===selected?'active':'';b.onclick=()=>{selected=c;render()};f.append(b)});const box=$('cards');box.replaceChildren();let count=0;videos.forEach((v,i)=>{if(selected!=='All'&&v.category!==selected)return;if(!(v.title+' '+v.category).toLowerCase().includes($('search').value.toLowerCase()))return;count++;let card=document.createElement('article');card.className='card';let thumb=document.createElement('div');thumb.className='thumb';thumb.textContent=symbols[categories.indexOf(v.category)]||'📚';card.append(thumb);let body=document.createElement('div');body.className='body';let tag=document.createElement('div');tag.className='tag';tag.textContent=v.category;let title=document.createElement('h3');title.textContent=v.title;let a=document.createElement('a');a.textContent='Watch video ↗';a.href=v.url;a.target='_blank';a.rel='noopener noreferrer';let del=document.createElement('button');del.className='remove';del.textContent='Remove';del.onclick=()=>{if(confirm('Remove this video?')){videos.splice(i,1);save();render()}};body.append(tag,title,a,document.createElement('br'),del);card.append(body);box.append(card)});$('empty').style.display=count?'none':'block';$('empty').textContent=videos.length?'No matching videos.':'No videos added yet. Use “Add video” below to build your collection.'}
+categories.slice(1).forEach(c=>{let o=document.createElement('option');o.textContent=c;$('category').append(o)});
+$('search').oninput=render;
+$('add').onsubmit=e=>{e.preventDefault();let u;try{u=new URL($('url').value);if(!['https:','http:'].includes(u.protocol))throw Error()}catch(e){alert('Enter a valid web link');return}videos.push({title:$('title').value.trim(),url:u.href,category:$('category').value});save();$('add').reset();selected='All';$('search').value='';render()};
+$('export').onclick=()=>{let doc=document.documentElement.cloneNode(true);let script=doc.querySelector('script');script.textContent=script.textContent.replace(/const seed=\[\];/, 'const seed='+JSON.stringify(videos).replace(/</g,'\\u003c')+';');script.textContent=script.textContent.replace("JSON.parse(localStorage.getItem('sanskritVideosV3')||'null')||seed.slice()","seed.slice()");let blob=new Blob(['<!DOCTYPE html>\\n'+doc.outerHTML],{type:'text/html'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+render();
+</script></body></html>
