@@ -1,41 +1,152 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sanskrit Video Library</title>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sanskrit Video Library (संस्कृतम्)</title>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff9ed;color:#39230f;font-family:system-ui,sans-serif}header{background:linear-gradient(125deg,#9a360d,#df7615,#f7ae35);color:white;padding:40px 20px;text-align:center}header h1{font-size:clamp(30px,6vw,58px);margin:8px 0}header p{margin:8px}main{max-width:1050px;margin:auto;padding:20px}input,select,button{font:inherit}input,select{width:100%;padding:12px;border:1px solid #d7bb91;border-radius:10px;background:white;color:#39230f}button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:#a9410d;color:white}nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}nav button{background:#f5e3c7;color:#663411}nav button.active{background:#a9410d;color:white}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}.card{background:white;border:1px solid #e7d5b7;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #6d3c1010}.thumb{height:145px;background:linear-gradient(135deg,#f5c878,#df771f);display:grid;place-items:center;font-size:45px}.body{padding:16px}.body h3{margin:0 0 8px}.tag{color:#975012;font-size:13px}.body a{display:inline-block;margin-top:12px;color:#a9410d;font-weight:bold}details{margin:30px 0;background:white;border:1px solid #e7d5b7;border-radius:14px;padding:16px}summary{cursor:pointer;font-weight:bold}form{display:grid;gap:10px;margin-top:15px}footer{text-align:center;padding:24px;color:#80552e}#empty{padding:20px;background:#f8ebd6;border-radius:12px}.remove{background:#eee;color:#593a22;margin-top:10px;font-size:13px}
-</style></head><body>
-<header><div style="font-size:44px">ॐ</div><h1>संस्कृत वीडियो संग्रह</h1><p>Sanskrit Video Library</p><p>Explore • Learn • Discover</p></header>
-<main><input id="search" placeholder="Search videos or categories…" aria-label="Search videos"><nav id="filters"></nav><h2>Video collection</h2><div id="cards" class="cards"></div><p id="empty">No videos added yet. Use “Add video” below to build your collection.</p>
-<details><summary>＋ Add a video</summary><form id="add"><input id="title" required placeholder="Video title"><input id="url" type="url" required placeholder="https://www.youtube.com/watch?v=..."><select id="category"></select><button>Add video</button></form><p>Videos added here are saved only in this browser. To publish a shared collection, add the links to the website file before hosting.</p></details>
-<details><summary>Export website with your videos</summary><p>Save a copy of this website containing the videos you added, ready for hosting.</p><button id="export">Export HTML</button></details></main>
-<footer>संस्कृतम् — Sanskrit Video Library</footer>
+:root{--m:#5c1220;--s:#d9620a;--g:#e0ac35;--c:#fdf1d8;--p:#fff9ec;--t:#3a1a12}*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 Hind,sans-serif;color:var(--t);background:var(--c) radial-gradient(circle at 12px 12px,#e0ac3540 2px,transparent 3px) 0 0/24px 24px}
+h1,h2,h3{font-family:'Rozha One',serif;font-weight:400;line-height:1.3;margin:.3em 0;overflow-wrap:anywhere}h2{font-size:2rem;color:var(--m);text-align:center}
+header{position:relative;overflow:hidden;text-align:center;color:var(--c);background:radial-gradient(circle at 50% 40%,#a4330f,var(--m) 70%);padding:56px 16px 70px}
+header h1{font-size:clamp(2.6rem,10vw,5.5rem);color:#ffd66e;text-shadow:0 0 30px #ff9a2a88}header>*{position:relative}header svg{position:absolute;left:50%;top:50%;width:620px;height:620px;margin:-310px;opacity:.2;animation:spin 90s linear infinite}
+.arch{height:22px;margin-top:-21px;position:relative;background:radial-gradient(circle at 20px 22px,var(--c) 19px,var(--g) 20px 22px,transparent 23px) 0 0/40px 22px}
+nav.top{position:sticky;top:0;z-index:5;background:var(--m);display:flex;justify-content:center;gap:6px 22px;padding:8px;border-bottom:3px solid var(--g)}nav a{color:#ffe3a1;text-decoration:none}
+main{max-width:1100px;margin:auto;padding:0 16px}section{padding-top:48px}
+input,select,button,.btn{font:inherit;border-radius:8px;padding:9px 16px;border:1px solid var(--g)}input,select{width:100%;background:var(--p);color:var(--t)}
+button,.btn{cursor:pointer;background:var(--p);color:var(--m);text-decoration:none;display:inline-block;transition:.2s}button:hover,.btn:hover{box-shadow:0 0 14px var(--g)}
+.on,.btn{background:linear-gradient(var(--s),#a63d07);color:#fff}.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:20px}
+.card{background:var(--p);border:2px solid var(--g);border-radius:90px 90px 12px 12px;padding:28px 12px 14px;text-align:center;transition:.25s}.card:hover{transform:translateY(-4px)}
+.card img,.ph{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--m);color:var(--g);display:grid;place-items:center;font-size:3rem}
+.panel{background:var(--p);border:3px double var(--g);border-radius:18px;padding:20px;text-align:center;margin-top:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:8px;margin:12px 0}.ok{background:#1f6b3a!important;color:#fff!important}.no{background:#9b1c1c!important;color:#fff!important}
+progress{width:100%;accent-color:var(--s)}footer{text-align:center;padding:30px;margin-top:50px;background:var(--m);color:var(--c)}
+#intro{position:fixed;inset:0;z-index:99;display:grid;place-content:center;text-align:center;background:radial-gradient(#a4330f,#3c0913);color:#ffd66e;animation:out .4s 4.6s forwards}
+#intro>*{position:relative;padding:0 16px}#intro .school{font:400 clamp(1.3rem,5.5vw,2.2rem)/1.4 'Rozha One',serif;margin:0;color:var(--c);animation:zoom 1.2s both}
+#intro b{font:400 8rem/1.2 'Rozha One',serif;text-shadow:0 0 40px var(--g);animation:zoom 1.2s 1s both}#intro h2{color:var(--c);animation:zoom 1.2s 2.2s both}
+#intro svg{position:absolute;left:50%;top:50%;width:min(92vw,520px);height:min(92vw,520px);transform:translate(-50%,-50%);opacity:.45}#intro svg g{transform-origin:center;animation:bloom 3s both}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes zoom{from{opacity:0;transform:scale(.7)}}@keyframes bloom{from{opacity:0;transform:rotate(-60deg) scale(.4)}}@keyframes out{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.ph{position:relative;overflow:hidden;text-decoration:none;font-size:2.6rem}.ph img{position:absolute;inset:0;height:100%;opacity:0}.ph img.ready{opacity:1}
+.link{display:block;margin-top:8px;font-size:14px;color:var(--s);overflow-wrap:anywhere}
+.calm #intro,.nointro #intro{display:none}.calm *{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.big body{font-size:21px}
+dialog{width:min(440px,92vw);border:3px double var(--g);border-radius:16px;background:var(--p);color:var(--t)}dialog::backdrop{background:#3c0913cc}dialog label{display:block;margin:12px 0}dialog [type=checkbox]{width:auto;margin-right:8px}
+</style><script>try{const S=JSON.parse(localStorage.getItem('sk_settings'))||{},c=document.documentElement.classList;if(S.calm)c.add('calm');if(S.nointro)c.add('nointro');if(S.big)c.add('big')}catch{}</script></head><body>
+<div id="intro" aria-hidden="true"><svg></svg><p class="school">Delhi Public School Rudrapur<br><small>presents</small></p><b>ॐ</b><h2>संस्कृतम्</h2><small>Tap to skip</small></div>
+<header><svg></svg><div style="font-size:3rem">ॐ</div><h1>संस्कृतम्</h1><h3>Sanskrit Video Library</h3><p>विद्या ददाति विनयम् — knowledge gives humility</p></header><div class="arch"></div>
+<nav class="top"><a href="#videos">Videos</a><a href="#games">Games</a><a href="#quiz">Quiz</a><a href="#progress">Progress</a><a href="#" id="openSet">⚙ Settings</a></nav>
+<dialog id="settings" aria-label="Settings"><h2>Settings</h2>
+<label><input type="checkbox" id="calm">Reduce motion</label><label><input type="checkbox" id="nointro">Skip the opening animation</label><label><input type="checkbox" id="big">Larger text</label>
+<label>AI quiz server address (optional)<input id="api" type="url" placeholder="https://your-server.example/quiz"></label>
+<p><small>Enter your server’s address, not an API key. Keep the key on the server. Settings are saved in this browser only.</small></p>
+<div class="row"><button type="button" id="saveSet" class="on">Save settings</button><button type="button" id="closeSet">Close</button></div><p id="setMsg" role="status"></p></dialog>
+<main>
+<section id="videos"><h2>वीडियो संग्रह · Video Library</h2><input id="search" placeholder="Search videos…" aria-label="Search videos"><div id="filters" class="row"></div><div id="cards" class="cards"></div>
+<details class="panel"><summary>Add a video or export the site</summary><form id="add" class="opts"><input id="title" required placeholder="Video title" aria-label="Video title"><input id="url" type="url" required placeholder="YouTube link" aria-label="YouTube link"><select id="cat" aria-label="Category"></select><button>Add video</button></form><button id="export">Export index.html</button><p>Added videos stay in this browser. To share them with everyone, export and upload the file to GitHub.</p></details></section>
+<section id="games"><h2>क्रीडा · Game Zone</h2><div id="gameTabs" class="row"></div><div id="game" class="panel" aria-live="polite">Choose a game to begin.</div></section>
+<section id="quiz"><h2>परीक्षा · Quiz</h2><div id="levels" class="row"></div><div id="qa" class="panel" aria-live="polite">Pick a level. Each question is explained in Hindi and English.</div></section>
+<section id="progress"><h2>प्रगति · Your Progress</h2><div id="prog" class="panel"></div></section>
+</main><footer>सत्यमेव जयते · संस्कृतम् — Sanskrit Video Library</footer>
+<script type="application/json" id="extra">{"add":[],"del":[]}</script>
 <script>
-const categories=['All','श्लोक (Shlokas)','गीत (Songs)','मंत्र (Mantras)','व्याकरण (Grammar)','संभाषण (Speaking)','कथाएँ (Stories)'];
-const symbols=['📚','📖','🎵','🕉️','✍️','🗣️','📜'];
-const seed=[
-{title:"Sanskrit Alphabet – Lesson 1",url:"https://www.youtube.com/watch?v=oKLcYDw0YGM",category:"व्याकरण (Grammar)"},
-{title:"Speak Sanskrit – Beginner Speaking",url:"https://www.youtube.com/watch?v=hyxCGf8sM0o",category:"संभाषण (Speaking)"},
-{title:"Sanskrit Prosody – Lesson 18",url:"https://www.youtube.com/watch?v=EK6SmbhhoEE",category:"श्लोक (Shlokas)"},
-{"title": "Sanskrit Grammar: Class 6–10", "url": "https://www.youtube.com/watch?v=rMB2Q8cBt1w", "category": "व्याकरण (Grammar)"},
-{"title": "Introduction to Sanskrit Grammar", "url": "https://www.youtube.com/watch?v=gyfn0Zu4iPE", "category": "व्याकरण (Grammar)"},
-{"title": "Saraswati Shlokas: Pronunciation and Meaning", "url": "https://www.youtube.com/watch?v=PcC8OnuXXRg", "category": "श्लोक (Shlokas)"},
-{"title": "Panchatantra Story Series 1", "url": "https://www.youtube.com/watch?v=aTnJePu_clc", "category": "कथाएँ (Stories)"},
-{"title": "Sanskrit Alphabet and Pronunciation", "url": "https://www.youtube.com/watch?v=-wTDvmElnlM", "category": "व्याकरण (Grammar)"},
-{"title": "Introducing Yourself in Sanskrit", "url": "https://www.youtube.com/watch?v=vsY7C5WF9qA", "category": "संभाषण (Speaking)"},
-{"title": "Cambridge Introduction to Sanskrit", "url": "https://www.youtube.com/watch?v=mTuA-116xWo", "category": "व्याकरण (Grammar)"},
-{"title": "Basic Spoken Sanskrit", "url": "https://www.youtube.com/watch?v=wnHNokBn22g", "category": "संभाषण (Speaking)"},
-{"title": "Spoken Sanskrit: Basic Introductions", "url": "https://www.youtube.com/watch?v=9EiyBDWITcA", "category": "संभाषण (Speaking)"},
-{"title": "Krishna Shlokas: Chant and Meaning", "url": "https://www.youtube.com/watch?v=3BDoGHA1qLA", "category": "श्लोक (Shlokas)"},
-{"title": "Ganesha Shlokas: Meaning and Common Mistakes", "url": "https://www.youtube.com/watch?v=F2Do74KxQb0", "category": "श्लोक (Shlokas)"},
-{"title": "Soundarya Lahari: Introduction and Chanting", "url": "https://www.youtube.com/watch?v=A-nGekktUdw", "category": "मंत्र (Mantras)"},
-{"title": "Shiva Manasa Puja: Shloka 4", "url": "https://www.youtube.com/watch?v=KFCmQ-0bAH0", "category": "श्लोक (Shlokas)"}
-]; // Add shared video objects here: {title:"...",url:"https://...",category:"श्लोक (Shlokas)"}
-let videos;try{videos=JSON.parse(localStorage.getItem('sanskritVideosV3')||'null')||seed.slice()}catch(e){videos=seed.slice()}
-let selected='All';const $=id=>document.getElementById(id);
-function save(){try{localStorage.setItem('sanskritVideosV3',JSON.stringify(videos))}catch(e){}}
-function render(){const f=$('filters');f.replaceChildren();categories.forEach(c=>{let b=document.createElement('button');b.textContent=c;b.className=c===selected?'active':'';b.onclick=()=>{selected=c;render()};f.append(b)});const box=$('cards');box.replaceChildren();let count=0;videos.forEach((v,i)=>{if(selected!=='All'&&v.category!==selected)return;if(!(v.title+' '+v.category).toLowerCase().includes($('search').value.toLowerCase()))return;count++;let card=document.createElement('article');card.className='card';let thumb=document.createElement('div');thumb.className='thumb';thumb.textContent=symbols[categories.indexOf(v.category)]||'📚';card.append(thumb);let body=document.createElement('div');body.className='body';let tag=document.createElement('div');tag.className='tag';tag.textContent=v.category;let title=document.createElement('h3');title.textContent=v.title;let a=document.createElement('a');a.textContent='Watch video ↗';a.href=v.url;a.target='_blank';a.rel='noopener noreferrer';let del=document.createElement('button');del.className='remove';del.textContent='Remove';del.onclick=()=>{if(confirm('Remove this video?')){videos.splice(i,1);save();render()}};body.append(tag,title,a,document.createElement('br'),del);card.append(body);box.append(card)});$('empty').style.display=count?'none':'block';$('empty').textContent=videos.length?'No matching videos.':'No videos added yet. Use “Add video” below to build your collection.'}
-categories.slice(1).forEach(c=>{let o=document.createElement('option');o.textContent=c;$('category').append(o)});
-$('search').oninput=render;
-$('add').onsubmit=e=>{e.preventDefault();let u;try{u=new URL($('url').value);if(!['https:','http:'].includes(u.protocol))throw Error()}catch(e){alert('Enter a valid web link');return}videos.push({title:$('title').value.trim(),url:u.href,category:$('category').value});save();$('add').reset();selected='All';$('search').value='';render()};
-$('export').onclick=()=>{let doc=document.documentElement.cloneNode(true);let script=doc.querySelector('script');script.textContent=script.textContent.replace(/const seed=\[\];/, 'const seed='+JSON.stringify(videos).replace(/</g,'\\u003c')+';');script.textContent=script.textContent.replace("JSON.parse(localStorage.getItem('sanskritVideosV3')||'null')||seed.slice()","seed.slice()");let blob=new Blob(['<!DOCTYPE html>\\n'+doc.outerHTML],{type:'text/html'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-render();
+const SOURCE='<!DOCTYPE html>\n'+document.documentElement.outerHTML.replace(/^<html[^>]*>/,'<html lang="hi">');
+const $=id=>document.getElementById(id),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e},btn=(x,f,c)=>{const b=el('button',x,c);b.type='button';b.onclick=f;return b},mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+setTimeout(()=>$('intro')?.remove(),5050);$('intro').onclick=()=>$('intro').remove();
+let petals='';for(let i=0;i<24;i++)petals+=`<g transform="rotate(${i*15} 200 200)"><path d="M200 20Q230 75 200 120Q170 75 200 20"/><circle cx="200" cy="140" r="9"/></g>`;
+document.querySelectorAll('svg').forEach(s=>{s.setAttribute('viewBox','0 0 400 400');s.innerHTML=`<g fill="none" stroke="#e0ac35" stroke-width="1.5">${petals}<circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="125"/></g>`});
+
+const CATS=['श्लोक (Shlokas)','गीत (Songs)','मंत्र (Mantras)','व्याकरण (Grammar)','संभाषण (Speaking)','कथाएँ (Stories)','वर्णमाला (Alphabet)','उच्चारण (Pronunciation)'];
+const SEED=`oKLcYDw0YGM|Sanskrit Alphabet – Lesson 1|6
+hyxCGf8sM0o|Speak Sanskrit – Beginner Speaking|4
+EK6SmbhhoEE|Sanskrit Prosody – Lesson 18|0
+rMB2Q8cBt1w|Sanskrit Grammar: Class 6–10|3
+gyfn0Zu4iPE|Introduction to Sanskrit Grammar|3
+PcC8OnuXXRg|Saraswati Shlokas: Pronunciation and Meaning|0
+aTnJePu_clc|Panchatantra Story Series 1|5
+-wTDvmElnlM|Sanskrit Alphabet and Pronunciation|7
+vsY7C5WF9qA|Introducing Yourself in Sanskrit|4
+mTuA-116xWo|Cambridge Introduction to Sanskrit|3
+wnHNokBn22g|Basic Spoken Sanskrit|4
+9EiyBDWITcA|Spoken Sanskrit: Basic Introductions|4
+3BDoGHA1qLA|Krishna Shlokas: Chant and Meaning|0
+F2Do74KxQb0|Ganesha Shlokas: Meaning and Common Mistakes|0
+A-nGekktUdw|Soundarya Lahari: Introduction and Chanting|2
+KFCmQ-0bAH0|Shiva Manasa Puja: Shloka 4|0
+0TNsEJ9PU6M|संस्कृत गीत – Mahesh Sanskrit Gurukul|1
+Frv3Rww41Yw|संस्कृत गीत 2017 – Vidya Bharati|1
+j0Fcw5MD3aI|संस्कृत स्वागत गीत (Welcome Song)|1
+s9Dg9Dwrvww|Sanskrit Geet Ramayan|1
+do3jrasX82A|Sanskrit Geet Mala – 10 Songs|1`.split('\n').map(l=>{const[i,title,c]=l.split('|');return{url:'https://www.youtube.com/watch?v='+i,title,category:CATS[c]}});
+const vid=u=>u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)?.[1];
+let S=load('sk_settings',{});
+$('openSet').onclick=e=>{e.preventDefault();for(const k of ['calm','nointro','big'])$(k).checked=!!S[k];$('api').value=S.api||'';$('setMsg').textContent='';$('settings').showModal()};
+$('closeSet').onclick=()=>$('settings').close();
+$('saveSet').onclick=()=>{const api=$('api').value.trim();if(api&&!/^https:\/\//.test(api)){$('setMsg').textContent='The address must start with https://';return}S={api};for(const k of ['calm','nointro','big']){S[k]=$(k).checked;document.documentElement.classList.toggle(k==='big'?'big':k,S[k])}store('sk_settings',S);$('setMsg').textContent='Settings saved.'};
+let extra=load('sk_videos',null);
+if(!extra){extra=JSON.parse($('extra').textContent);const old=load('sanskritVideosV3',null);if(old){extra.add.push(...old.filter(v=>!SEED.some(s=>s.url===v.url)));extra.del.push(...SEED.filter(s=>s.category!==CATS[1]&&!old.some(v=>v.url===s.url)).map(s=>s.url))}}
+let cat='All';
+function videos(){$('filters').replaceChildren(...['All',...CATS].map(c=>btn(c,()=>{cat=c;videos()},c===cat?'on':'')));
+const q=$('search').value.toLowerCase(),list=[...SEED,...extra.add].filter(v=>!extra.del.includes(v.url)&&(cat==='All'||v.category===cat)&&(v.title+v.category).toLowerCase().includes(q));
+$('cards').replaceChildren(...list.map(v=>{const c=el('article',null,'card'),id=vid(v.url);const t=el('a','ॐ','ph');t.href=v.url;t.target='_blank';t.rel='noopener';t.setAttribute('aria-label','Watch '+v.title);
+if(id){const i=el('img');i.alt='';i.onload=()=>i.className='ready';i.onerror=()=>i.remove();i.src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;t.append(i)}
+const link=el('a',v.url,'link');link.href=v.url;link.target='_blank';link.rel='noopener';
+const a=el('a','Watch video','btn');a.href=v.url;a.target='_blank';a.rel='noopener';
+const r=el('div',null,'row');r.append(a,btn('Remove',()=>{if(confirm('Remove this video?')){extra.del.push(v.url);extra.add=extra.add.filter(x=>x.url!==v.url);store('sk_videos',extra);videos()}}));
+c.append(t,el('h3',v.title),el('small',v.category),link,r);return c}));
+if(!list.length){const a=el('a','Search YouTube for this topic','btn');a.href='https://www.youtube.com/results?search_query='+encodeURIComponent('Sanskrit '+(cat==='All'?q:cat));a.target='_blank';a.rel='noopener';const d=el('div',null,'panel');d.append(el('p','No videos here yet. Find one, then add its link below.'),a);$('cards').append(d)}}
+$('search').oninput=videos;CATS.forEach(c=>$('cat').append(el('option',c)));
+$('add').onsubmit=e=>{e.preventDefault();const url=$('url').value;if(!/^https?:/.test(url))return;extra.add.push({url,title:$('title').value,category:$('cat').value});extra.del=extra.del.filter(u=>u!==url);store('sk_videos',extra);e.target.reset();cat='All';videos()};
+$('export').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([SOURCE.replace(/(id="extra">)[\s\S]*?(<\/script>)/,(m,x,y)=>x+JSON.stringify(extra).replace(/</g,'\\u003c')+y)],{type:'text/html'}));a.download='index.html';a.click()};
+
+const W=[['जलम्','Water'],['पुष्पम्','Flower'],['सूर्यः','Sun'],['चन्द्रः','Moon'],['वृक्षः','Tree'],['पुस्तकम्','Book'],['गजः','Elephant'],['सिंहः','Lion'],['नदी','River'],['फलम्','Fruit'],['गृहम्','House'],['मित्रम्','Friend']];
+const FILL=[['अहं पठ___ (I read)','ामि','ति','सि','न्ति'],['बालकः खाद___ (The boy eats)','ति','मि','सि','न्ति'],['त्वं गच्छ___ (You go)','सि','ति','मि','न्ति'],['बालकाः क्रीड___ (The boys play)','न्ति','ति','सि','मि'],['मम नाम रामः ___ (My name is Ram)','अस्ति','अस्मि','असि','सन्ति']];
+const SH=[['सत्यमेव ___','जयते','वदति','भवति','गच्छति'],['विद्या ददाति ___','विनयम्','धनम्','सुखम्','बलम्'],['वसुधैव ___','कुटुम्बकम्','पुस्तकम्','भोजनम्','जीवनम्'],['अहिंसा परमो ___','धर्मः','गुरुः','देवः','मार्गः'],['कर्मण्येवाधिकारस्ते मा फलेषु ___','कदाचन','सर्वदा','भारत','पाण्डव'],['गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो ___','महेश्वरः','दिवाकरः','गणेश्वरः','सुरेश्वरः']];
+const wordQ=(w,rev)=>[rev?`Which Sanskrit word means “${w[1]}”?`:`What does ${w[0]} mean?`,w[+!rev],...mix(W.filter(x=>x!==w)).slice(0,3).map(x=>x[+!rev])];
+const GAMES={'Word Quiz':()=>mix(W).slice(0,8).map(w=>wordQ(w)),'Guess the Word':()=>mix(W).slice(0,8).map(w=>wordQ(w,1)),'Fill in the Blanks':()=>mix(FILL),'Shloka Completion':()=>mix(SH),'Vocabulary Challenge':()=>mix(W).map((w,i)=>wordQ(w,i%2))};
+function ask(box,head,q,right,opts,done){box.replaceChildren(el('small',head),el('h3',q));const g=el('div',null,'opts');mix(opts).forEach(o=>g.append(btn(o,e=>{g.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent===right)b.className='ok'});if(o!==right)e.target.className='no';done(o===right)})));box.append(g)}
+let run=0;
+function play(name){const id=++run,qs=GAMES[name](),box=$('game');let i=0,s=0,left=60,timed=name==='Vocabulary Challenge',timer;
+const end=()=>{clearInterval(timer);box.replaceChildren(el('h3',`Score: ${s}/${qs.length}`),btn('Play again',()=>play(name),'on'))};
+const next=()=>{if(i===qs.length)return end();const[q,a,...w]=qs[i];ask(box,`${name}: ${i+1} of ${qs.length}${timed?` · ${left}s left`:''}`,q,a,[a,...w],ok=>{if(ok)s++;box.append(el('p',ok?'✓ साधु! Correct':'Answer: '+a),btn('Next',()=>{i++;next()},'on'))})};
+if(timed)timer=setInterval(()=>{if(id!==run)return clearInterval(timer);if(--left<=0)return end();const h=box.querySelector('small');if(h)h.textContent=h.textContent.replace(/\d+s/,left+'s')},1000);next()}
+function match(){run++;const set=mix(W).slice(0,6),box=$('game');let pick,done=0;const g=el('div',null,'opts');g.style.gridTemplateColumns='1fr 1fr';const msg=el('p','Tap a Sanskrit word, then its meaning.');const R=mix(set);
+set.forEach((w,i)=>{const l=btn(w[0],()=>{g.querySelectorAll('.on').forEach(b=>b.className='');l.className='on';pick=[w,l]}),r=btn(R[i][1],()=>{if(!pick)return;if(pick[0]===R[i]){pick[1].className=r.className='ok';pick[1].disabled=r.disabled=true;pick=null;msg.textContent=++done===set.length?'All matched! साधु!':'Correct'}else msg.textContent='Try again'});g.append(l,r)});box.replaceChildren(msg,g,btn('New words',match))}
+[['Match Words',match],...Object.keys(GAMES).map(n=>[n,()=>play(n)])].forEach(([n,f])=>$('gameTabs').append(btn(n,f)));
+
+// topic|level|question|answer|wrong|wrong|wrong|English|हिन्दी
+const BANK=`Vocabulary|1|What does जलम् mean?|Water|Fire|Earth|Air|जलम् is water.|जलम् का अर्थ पानी है।
+Vocabulary|1|What does पुष्पम् mean?|Flower|Fruit|Leaf|Root|पुष्पम् is a flower.|पुष्पम् का अर्थ फूल है।
+Vocabulary|1|What does सूर्यः mean?|Sun|Moon|Star|Cloud|सूर्यः is the sun.|सूर्यः का अर्थ सूरज है।
+Vocabulary|1|What does पुस्तकम् mean?|Book|Pen|School|Teacher|पुस्तकम् is a book.|पुस्तकम् का अर्थ किताब है।
+Speaking|1|“I am” in Sanskrit is|अस्मि|असि|अस्ति|सन्ति|अस्मि goes with अहम्.|अस्मि का अर्थ “हूँ” है।
+Speaking|1|भवतः नाम किम् means|What is your name?|How are you?|Where are you?|Good morning|Said to a man.|आपका नाम क्या है?
+Alphabet|1|Which is a vowel (स्वर)?|इ|क|म|त|इ is a vowel.|इ एक स्वर है।
+Pronunciation|1|Where is क pronounced?|Throat|Lips|Teeth|Palate|क is guttural (कण्ठ्य).|क का उच्चारण कण्ठ से होता है।
+Grammar|2|Plural of बालकः?|बालकाः|बालकौ|बालकम्|बालकेन|Nominative plural.|बहुवचन: बालकाः (लड़के)।
+Grammar|2|Dual of बालकः?|बालकौ|बालकाः|बालकम्|बालकस्य|Dual means two.|द्विवचन: बालकौ (दो लड़के)।
+Grammar|2|Object in बालकः फलम् खादति?|फलम्|बालकः|खादति|None|The fruit is eaten.|फलम् कर्म है।
+Vocabulary|2|What does नदी mean?|River|Mountain|Ocean|Forest|नदी is a river.|नदी का अर्थ नदी है।
+Speaking|2|त्वं कुत्र गच्छसि means|Where are you going?|What are you reading?|Who are you?|How old are you?|कुत्र = where.|तुम कहाँ जा रहे हो?
+Alphabet|2|Which is a conjunct (संयुक्ताक्षर)?|क्ष|ख|घ|ङ|क्ष joins क् and ष.|क्ष = क् + ष
+Pronunciation|2|प फ ब भ म are pronounced with the|Lips|Throat|Teeth|Palate|They are labials.|ये ओष्ठ्य वर्ण हैं।
+Grammar|3|Which case marks the instrument?|तृतीया|प्रथमा|द्वितीया|सप्तमी|Third case.|करण कारक में तृतीया होती है।
+Grammar|3|Sandhi of देव + आलयः?|देवालयः|देवआलयः|देवोलयः|देवेलयः|अ + आ = आ.|यह दीर्घ सन्धि है।
+Grammar|3|Genitive singular of राम?|रामस्य|रामः|रामम्|रामेण|Means “of Rama”.|रामस्य = राम का
+Vocabulary|3|What does कृतज्ञः mean?|Grateful|Angry|Sleepy|Hungry|One who remembers help.|कृतज्ञ = उपकार मानने वाला
+Pronunciation|3|The visarga is written|ः|ं|ँ|्|It adds a breath sound.|विसर्ग का चिह्न ः है।
+Grammar|3|Sandhi of सूर्य + उदयः?|सूर्योदयः|सूर्यूदयः|सूर्यादयः|सूर्यैदयः|अ + उ = ओ.|यह गुण सन्धि है।`.split('\n').map(l=>{const[topic,level,q,a,x,y,z,en,hi]=l.split('|');return{topic,level:+level,q,a,opts:[a,x,y,z],en,hi}});
+// AI server address comes from Settings. API keys live only on that server.
+async function getQuestions(level,topics){if(S.api)try{const r=await fetch(S.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({level,topics})});const d=await r.json();if(r.ok&&d.questions?.length)return d.questions}catch{}
+return mix(BANK.filter(q=>topics?topics.includes(q.topic):q.level===level)).slice(0,8)}
+let P=load('sk_progress',{topics:{},history:[]});
+const weak=()=>Object.entries(P.topics).filter(([,[c,n]])=>c/n<.7).map(([t])=>t);
+async function quiz(level,topics){const qs=await getQuestions(level,topics),box=$('qa');let i=0,s=0;
+const next=()=>{if(i===qs.length){P.history.push({date:new Date().toLocaleDateString(),level:topics?'Weak topics':['Beginner','Intermediate','Advanced'][level-1],s,n:qs.length});P.history=P.history.slice(-10);store('sk_progress',P);progress();box.replaceChildren(el('h3',`Score: ${s}/${qs.length} (${Math.round(s/qs.length*100)}%)`),el('p',weak().length?'Practise next: '+weak().join(', '):'Excellent. Try the next level.'));return}
+const q=qs[i];ask(box,`${q.topic}: ${i+1} of ${qs.length} · score ${s}`,q.q,q.a,q.opts,ok=>{if(ok)s++;const t=P.topics[q.topic]||=[0,0];t[0]+=ok;t[1]++;store('sk_progress',P);box.append(el('p',(ok?'✓ Correct. ':'Answer: '+q.a+'. ')+q.en),el('p',q.hi),btn('Next',()=>{i++;next()},'on'))})};next()}
+['Beginner','Intermediate','Advanced'].forEach((n,i)=>$('levels').append(btn(n,()=>quiz(i+1))));$('levels').append(btn('Practise weak topics',()=>weak().length?quiz(0,weak()):$('qa').replaceChildren('No weak topics yet. Take a quiz first.'),'on'));
+const HELP={Vocabulary:[3,'Play Match Words and Vocabulary Challenge.'],Speaking:[4,'Watch a speaking video and repeat aloud.'],Grammar:[3,'Watch a grammar video, then play Fill in the Blanks.'],Alphabet:[6,'Revise the वर्णमाला video.'],Pronunciation:[7,'Listen and repeat with the pronunciation video.']};
+function progress(){const box=$('prog');box.replaceChildren();const E=Object.entries(P.topics);if(!E.length){box.textContent='Your topic scores and recommendations appear here after your first quiz.';return}
+E.forEach(([t,[c,n]])=>{const bar=el('progress');bar.max=n;bar.value=c;box.append(el('div',`${t}: ${c}/${n}`),bar)});
+weak().forEach(t=>{const h=HELP[t];if(h)box.append(el('p',t+': '+h[1]),btn('Show '+t+' videos',()=>{cat=CATS[h[0]];videos();$('videos').scrollIntoView()}))});
+box.append(el('h3','Recent quizzes'),...P.history.slice(-5).reverse().map(h=>el('div',`${h.date} · ${h.level}: ${h.s}/${h.n}`)),btn('Reset progress',()=>{if(confirm('Erase your progress?')){P={topics:{},history:[]};store('sk_progress',P);progress()}}))}
+videos();progress();
 </script></body></html>
